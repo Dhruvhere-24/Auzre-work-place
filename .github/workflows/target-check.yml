@@ -1,0 +1,33 @@
+# Project aur Workflow ka naam
+name: Python Project CI
+
+# Kab run hoga (jab 'main' branch par push ho)
+on:
+  push:
+    branches: [ main ]
+
+# Kaam (Jobs) jo run karne hain
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: GitHub se code checkout karna
+      - name: Checkout repository code
+        uses: actions/checkout@v4
+
+      # Step 2: Python setup karna
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      # Step 3: Libraries install karna
+      - name: Install dependencies
+        run: |
+          pip install --upgrade pip
+          pip install -r requirements.txt
+
+      # Step 4: Script run karna
+      - name: Run main script
+        run: python main.py
